@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LitStreak Vault — Daily Savings Streaks on LitVM</title>
+<meta name="description" content="Deposit zkLTC, check in every day, grow your streak, earn badges, and climb the leaderboard on the LitVM LiteForge testnet." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">Ł</span>
+    <div>
+      <h1>LitStreak Vault</h1>
+      <p class="hint">by alifuru</p>
+      <p class="tagline">Save a little zkLTC. Show up every day.</p>
+    </div>
+  </div>
+  <button id="connectBtn" class="btn btn-primary" type="button">Connect Wallet</button>
+</header>
+
+<div id="modeBanner" class="banner" role="status"></div>
+
+<main>
+  <section class="card hero">
+    <div class="streak-ring" aria-label="Current streak">
+      <span id="streakCount" class="streak-count">0</span>
+      <span class="streak-label">day streak</span>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-label">Vault balance</span><strong id="vaultBalance">0 zkLTC</strong></div>
+      <div><span class="stat-label">Total deposited</span><strong id="totalDeposited">0 zkLTC</strong></div>
+      <div><span class="stat-label">Best streak</span><strong id="bestStreak">0 days</strong></div>
+      <div><span class="stat-label">Check-ins</span><strong id="totalCheckIns">0</strong></div>
+    </div>
+    <button id="checkInBtn" class="btn btn-accent btn-big" type="button">Check in today</button>
+    <p id="checkInHint" class="hint"></p>
+    <div class="badges" id="badges" aria-label="Badges"></div>
+  </section>
+
+  <section class="card">
+    <h2>Your vault</h2>
+    <p class="hint">Your zkLTC stays yours. Deposit any amount, withdraw any time — nothing is locked.</p>
+    <label class="field">
+      <span>Amount (zkLTC)</span>
+      <input id="amountInput" type="number" min="0" step="0.001" inputmode="decimal" placeholder="0.01" />
+    </label>
+    <div class="row">
+      <button id="depositBtn" class="btn btn-primary" type="button">Deposit</button>
+      <button id="withdrawBtn" class="btn btn-ghost" type="button">Withdraw</button>
+    </div>
+    <p id="walletLine" class="hint"></p>
+  </section>
+
+  <section class="card">
+    <h2>Leaderboard</h2>
+    <p class="hint">Ranked by best streak, then total deposited.</p>
+    <ol id="leaderboard" class="leaderboard"></ol>
+  </section>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <ol>
+      <li>Connect a wallet on LitVM LiteForge testnet (chain 4441) and grab free zkLTC from the faucet.</li>
+      <li>Deposit into your own vault. Withdraw whenever you like.</li>
+      <li>Check in once per UTC day. Consecutive days grow your streak; a missed day resets it.</li>
+      <li>Earn badges at 3, 7, 14, and 30-day streaks. Badges are based on your best streak and are never lost.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Testnet only — zkLTC here has no real-world value. This is not financial advice.</p>
+  <p id="contractLine"></p>
+</footer>
+
+<div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
