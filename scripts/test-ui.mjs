@@ -28,5 +28,6 @@ check("full content sections", ["hero-top","onboardSteps","roadmap","proof","sta
 check("no demo data", !/Demo mode/.test(html) && !/DEMO_LEADERBOARD|demoLoad|localStorage/.test(js));
 check("live contract reads", js.includes("JsonRpcProvider") && js.includes("userCount()") && js.includes("leaderboard(50)"));
 check("roadmap and proof honest", html.includes("Soulbound streak NFT") && html.includes("No demo data") && html.includes("No yield or airdrop is promised"));
+check("footer like RoyaltyMint, honest testnet", html.includes("LitStreak Vault</strong> by alifuru") && html.includes("Save. Show up. Grow.") && html.includes("not yet independently audited") && html.includes("Nothing here is financial advice") && html.includes("@CrisyeHet93") && html.includes("Discord @elcriscuy") && !/mainnet/i.test(html));
 console.log(`\n${pass}/${pass + fail} UI checks passed`);
 process.exit(fail ? 1 : 0);
