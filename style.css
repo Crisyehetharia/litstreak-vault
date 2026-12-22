@@ -324,3 +324,49 @@ footer a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .toast { transition: none; }
 }
+
+/* Full-content sections (RoyaltyMint completeness) */
+.app-content .hero-top { grid-column: span 12; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+.app-content .leaderboard-card { grid-column: span 7; }
+.app-content .how { grid-column: span 5; }
+.app-content .roadmap-card { grid-column: span 7; }
+.app-content .proof-card { grid-column: span 5; }
+.eyebrow { margin: 0 0 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-2); }
+.hero-title { margin: 0 0 10px; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: var(--text); text-transform: none; }
+.global-stats { grid-template-columns: repeat(4, 1fr); margin-top: 16px; }
+#globalHint { margin: 0; font-size: 12px; }
+.onboard { background: var(--surface-raised); border-radius: 12px; padding: 16px; }
+.onboard-steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 12px; }
+.onboard-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.onboard-steps .step-num { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-hover); color: var(--muted); font-size: 13px; font-weight: 700; }
+.onboard-steps li.done .step-num { background: var(--accent); color: var(--accent-text); }
+.onboard-steps strong { display: block; font-size: 14px; }
+.onboard-steps span { color: var(--muted); font-size: 12px; }
+.roadmap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.roadmap-item { background: var(--surface-raised); border-radius: 12px; padding: 12px; }
+.roadmap-item strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.roadmap-item p { margin: 0; color: var(--muted); font-size: 12px; }
+.roadmap-item.done { outline: 1px solid var(--accent); }
+.proof-list { margin: 0; display: grid; gap: 10px; }
+.proof-list div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; }
+.proof-list dt { color: var(--muted-2); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 2px; }
+.proof-list dd { margin: 0; font-size: 13px; word-break: break-word; }
+@media (max-width: 1024px) {
+  .app-content .hero-top, .app-content .roadmap-card, .app-content .proof-card { grid-column: span 1; }
+  .app-content .hero-top { grid-template-columns: 1fr; }
+  .global-stats { grid-template-columns: 1fr 1fr; }
+  .roadmap-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 24px; }
+}
+.card .hero-title { font-size: 30px; text-transform: none; letter-spacing: -0.02em; color: var(--text); }
+@media (max-width: 1024px) {
+  .app-content > section { grid-column: span 1; }
+  .card .hero-title { font-size: 24px; }
+}
+.app-content > section, .hero-copy, .onboard { min-width: 0; }
+.leaderboard li { flex-wrap: wrap; }
+.leaderboard .meta { white-space: normal; }
+@media (max-width: 1024px) {
+  .app-content { grid-template-columns: minmax(0, 1fr); }
+  .app-content > section.card { grid-column: 1 / -1; }
+}

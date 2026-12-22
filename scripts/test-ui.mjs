@@ -18,11 +18,15 @@ check("uppercase gray labels over white values", css.includes("text-transform: u
 check("one sparing accent", css.includes("--accent: #2EE6A8") && !css.includes("--accent-2"));
 check("mobile one column full-width actions", css.includes("@media (max-width: 640px)") && css.includes("grid-template-columns: 1fr") && css.includes(".row .btn { width: 100%"));
 check("app shell sidebar left", html.includes('class="app-shell"') && html.includes('class="app-side"') && css.includes("grid-template-columns: 212px minmax(0, 1fr)"));
-check("content grid side-by-side spans", css.includes("grid-template-columns: repeat(12, minmax(0, 1fr))") && css.includes(".app-content .hero { grid-column: span 7; }") && css.includes(".app-content .vault-card { grid-column: span 5; }") && css.includes(".app-content .leaderboard-card { grid-column: span 5; }") && css.includes(".app-content .how { grid-column: span 7; }"));
+check("content grid side-by-side spans", css.includes("grid-template-columns: repeat(12, minmax(0, 1fr))") && css.includes(".app-content .hero { grid-column: span 7; }") && css.includes(".app-content .vault-card { grid-column: span 5; }") && css.includes(".app-content .leaderboard-card { grid-column: span 7; }") && css.includes(".app-content .how { grid-column: span 5; }"));
 check("sidebar nav anchors to sections", ["#overview", "#vault", "#leaderboard-section", "#how"].every((h) => html.includes(`href="${h}"`)) && ["overview", "vault", "leaderboard-section", "how"].every((id) => html.includes(`id="${id}"`)));
 check("mobile one column bottom-nav", html.includes('class="bottom-nav"') && css.includes("@media (max-width: 1024px)") && css.includes(".app-side { display: none; }") && css.includes("position: fixed; left: 0; right: 0; bottom: 0"));
 check("all function ids present", ["connectBtn", "checkInBtn", "depositBtn", "withdrawBtn", "amountInput", "leaderboard", "badges"].every((id) => html.includes(`id="${id}"`)));
 check("functions still wired in app.js", js.includes("els.connectBtn.addEventListener") && js.includes("els.depositBtn.addEventListener") && js.includes("els.withdrawBtn.addEventListener") && js.includes("els.checkInBtn.addEventListener"));
 check("no duplicate ids", (() => { const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); return new Set(ids).size === ids.length; })());
+check("full content sections", ["hero-top","onboardSteps","roadmap","proof","statSavers","statVault"].every((x) => html.includes(x)));
+check("no demo data", !/Demo mode/.test(html) && !/DEMO_LEADERBOARD|demoLoad|localStorage/.test(js));
+check("live contract reads", js.includes("JsonRpcProvider") && js.includes("userCount()") && js.includes("leaderboard(50)"));
+check("roadmap and proof honest", html.includes("Soulbound streak NFT") && html.includes("No demo data") && html.includes("No yield or airdrop is promised"));
 console.log(`\n${pass}/${pass + fail} UI checks passed`);
 process.exit(fail ? 1 : 0);

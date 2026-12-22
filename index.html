@@ -30,11 +30,39 @@
       <a href="#vault">Your vault</a>
       <a href="#leaderboard-section">Leaderboard</a>
       <a href="#how">How it works</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#proof">Proof</a>
     </nav>
     <div class="app-side-foot"><strong>Daily savings streaks</strong><span>Save. Show up. Grow.</span></div>
   </aside>
   <div class="app-content">
+
+  <section class="card hero-top" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">LitVM LiteForge testnet · chain 4441</p>
+      <h2 class="hero-title">Save a little zkLTC.<br />Show up every day.</h2>
+      <p class="hint">Deposit into your own vault, check in once per UTC day, and grow a streak the contract keeps for you. Withdraw any time — nothing is locked, no yield is promised.</p>
+      <div class="hero-stats global-stats">
+        <div><span class="stat-label">Savers on-chain</span><strong id="statSavers">—</strong></div>
+        <div><span class="stat-label">In the vault</span><strong id="statVault">—</strong></div>
+        <div><span class="stat-label">Best streak</span><strong id="statBest">—</strong></div>
+        <div><span class="stat-label">Total deposited</span><strong id="statDeposited">—</strong></div>
+      </div>
+      <p id="globalHint" class="hint">Reading live contract data…</p>
+    </div>
+    <div class="onboard" aria-label="Start in 30 seconds">
+      <p class="eyebrow">Start in 30 seconds</p>
+      <ol class="onboard-steps" id="onboardSteps">
+        <li id="stepConnect"><span class="step-num">1</span><div><strong>Connect wallet</strong><span>LitVM LiteForge testnet, chain 4441</span></div></li>
+        <li id="stepDeposit"><span class="step-num">2</span><div><strong>Deposit zkLTC</strong><span>Free from the faucet, withdraw any time</span></div></li>
+        <li id="stepCheckIn"><span class="step-num">3</span><div><strong>Check in daily</strong><span>Badges at 3, 7, 14 and 30-day streaks</span></div></li>
+      </ol>
+      <button id="onboardConnectBtn" class="btn btn-primary btn-big" type="button">Connect wallet</button>
+    </div>
+  </section>
+
   <section class="card hero" id="overview">
+    <h2>Your streak</h2>
     <div class="streak-ring" aria-label="Current streak">
       <span id="streakCount" class="streak-count">0</span>
       <span class="streak-label">day streak</span>
@@ -46,7 +74,7 @@
       <div><span class="stat-label">Check-ins</span><strong id="totalCheckIns">0</strong></div>
     </div>
     <button id="checkInBtn" class="btn btn-accent btn-big" type="button">Check in today</button>
-    <p id="checkInHint" class="hint"></p>
+    <p id="checkInHint" class="hint">Connect your wallet to load your streak from the contract.</p>
     <div class="badges" id="badges" aria-label="Badges"></div>
   </section>
 
@@ -61,13 +89,14 @@
       <button id="depositBtn" class="btn btn-primary" type="button">Deposit</button>
       <button id="withdrawBtn" class="btn btn-ghost" type="button">Withdraw</button>
     </div>
-    <p id="walletLine" class="hint"></p>
+    <p id="walletLine" class="hint">Not connected yet.</p>
+    <p class="hint">Need testnet zkLTC? <a href="https://faucet.testnet.liteforge.zeeve.net/" target="_blank" rel="noopener">Claim free zkLTC from the faucet</a>.</p>
   </section>
 
   <section class="card leaderboard-card" id="leaderboard-section">
     <h2>Leaderboard</h2>
-    <p class="hint">Ranked by best streak, then total deposited.</p>
-    <ol id="leaderboard" class="leaderboard"></ol>
+    <p class="hint">Live from the contract, ranked by best streak, then total deposited.</p>
+    <ol id="leaderboard" class="leaderboard"><li><span class="meta">Loading savers from the contract…</span></li></ol>
   </section>
 
   <section class="card how" id="how">
@@ -79,6 +108,27 @@
       <li>Earn badges at 3, 7, 14, and 30-day streaks. Badges are based on your best streak and are never lost.</li>
     </ol>
   </section>
+
+  <section class="card roadmap-card" id="roadmap">
+    <h2>Roadmap</h2>
+    <div class="roadmap-grid">
+      <div class="roadmap-item done"><span class="stat-label">V1 · Live now</span><strong>Streak vault on LiteForge</strong><p>Deposit, withdraw, daily check-in, badges and leaderboard, all on-chain.</p></div>
+      <div class="roadmap-item"><span class="stat-label">Next · Feedback</span><strong>Testnet Hub listing</strong><p>Listing review and first user feedback before building V2.</p></div>
+      <div class="roadmap-item"><span class="stat-label">V2 · Planned</span><strong>Soulbound streak NFT</strong><p>Milestone badges mintable as non-transferable NFTs. Points boost only — no yield promised.</p></div>
+    </div>
+  </section>
+
+  <section class="card proof-card" id="proof">
+    <h2>Proof</h2>
+    <dl class="proof-list">
+      <div><dt>Network</dt><dd>LitVM LiteForge testnet · chain 4441</dd></div>
+      <div><dt>Contract</dt><dd id="proofContract">—</dd></div>
+      <div><dt>Explorer</dt><dd><a href="https://explorer.testnet.liteforge.zeeve.net" target="_blank" rel="noopener">explorer.testnet.liteforge.zeeve.net</a></dd></div>
+      <div><dt>Source</dt><dd><a href="https://github.com/Crisyehetharia/litstreak-vault" target="_blank" rel="noopener">github.com/Crisyehetharia/litstreak-vault</a></dd></div>
+      <div><dt>Data</dt><dd>Stats and leaderboard read live from the contract. No demo data.</dd></div>
+    </dl>
+  </section>
+
   </div>
 </main>
 
@@ -90,13 +140,14 @@
 </nav>
 
 <footer>
-  <p>Testnet only — zkLTC here has no real-world value. This is not financial advice.</p>
+  <p><strong>LitStreak Vault</strong> by alifuru · Save. Show up. Grow.</p>
+  <p>Testnet only — zkLTC here has no real-world value. This is not financial advice. No yield or airdrop is promised.</p>
   <p id="contractLine"></p>
 </footer>
 
 <div id="toast" class="toast" role="alert" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="vendor/ethers.umd.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
