@@ -31,5 +31,6 @@ check("roadmap and proof honest", html.includes("soulbound streak NFT") && html.
 check("footer like RoyaltyMint, honest testnet", html.includes("LitStreak Vault</strong> by alifuru") && html.includes("Save. Show up. Grow.") && html.includes("not yet independently audited") && html.includes("Nothing here is financial advice") && html.includes("@CrisyeHet93") && html.includes("Discord @elcriscuy"));
 check("roadmap honest staged", ["Phase 1","Testnet Hub listing","First user feedback","V2 soulbound streak NFT","Independent audit","Mainnet decision","No airdrop or yield is promised"].every((x) => html.includes(x)));
 check("community group direction honest", html.includes('id="community"') && html.includes("https://t.me/+1Xq03wFrUro5YWQ1") && html.includes("Join the LitStreak Vault Telegram group") && html.includes("Founder: Crisye Hetharia"));
+check("no github links on site", !/github\.com/i.test(html));
 console.log(`\n${pass}/${pass + fail} UI checks passed`);
 process.exit(fail ? 1 : 0);
