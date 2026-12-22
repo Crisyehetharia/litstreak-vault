@@ -370,3 +370,7 @@ footer a { color: var(--muted); }
   .app-content { grid-template-columns: minmax(0, 1fr); }
   .app-content > section.card { grid-column: 1 / -1; }
 }
+
+.app-content .community-card { grid-column: span 12; }
+.community-card .btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 640px) { .community-card .row .btn { width: 100%; } }
