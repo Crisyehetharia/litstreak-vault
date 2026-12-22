@@ -22,8 +22,19 @@
 
 <div id="modeBanner" class="banner" role="status"></div>
 
-<main>
-  <section class="card hero">
+<main class="app-shell">
+  <aside class="app-side" aria-label="LitStreak Vault">
+    <div class="app-side-label">LitStreak Vault</div>
+    <nav class="app-side-nav">
+      <a href="#overview">Overview</a>
+      <a href="#vault">Your vault</a>
+      <a href="#leaderboard-section">Leaderboard</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="app-side-foot"><strong>Daily savings streaks</strong><span>Save. Show up. Grow.</span></div>
+  </aside>
+  <div class="app-content">
+  <section class="card hero" id="overview">
     <div class="streak-ring" aria-label="Current streak">
       <span id="streakCount" class="streak-count">0</span>
       <span class="streak-label">day streak</span>
@@ -39,7 +50,7 @@
     <div class="badges" id="badges" aria-label="Badges"></div>
   </section>
 
-  <section class="card">
+  <section class="card vault-card" id="vault">
     <h2>Your vault</h2>
     <p class="hint">Your zkLTC stays yours. Deposit any amount, withdraw any time — nothing is locked.</p>
     <label class="field">
@@ -53,13 +64,13 @@
     <p id="walletLine" class="hint"></p>
   </section>
 
-  <section class="card">
+  <section class="card leaderboard-card" id="leaderboard-section">
     <h2>Leaderboard</h2>
     <p class="hint">Ranked by best streak, then total deposited.</p>
     <ol id="leaderboard" class="leaderboard"></ol>
   </section>
 
-  <section class="card how">
+  <section class="card how" id="how">
     <h2>How it works</h2>
     <ol>
       <li>Connect a wallet on LitVM LiteForge testnet (chain 4441) and grab free zkLTC from the faucet.</li>
@@ -68,7 +79,15 @@
       <li>Earn badges at 3, 7, 14, and 30-day streaks. Badges are based on your best streak and are never lost.</li>
     </ol>
   </section>
+  </div>
 </main>
+
+<nav class="bottom-nav" aria-label="LitStreak Vault">
+  <a href="#overview">Overview</a>
+  <a href="#vault">Vault</a>
+  <a href="#leaderboard-section">Leaders</a>
+  <a href="#how">How</a>
+</nav>
 
 <footer>
   <p>Testnet only — zkLTC here has no real-world value. This is not financial advice.</p>
