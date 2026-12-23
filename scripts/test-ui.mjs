@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("../style.css", import.meta.url), "utf8");
 const js = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const cfg = readFileSync(new URL("../config.js", import.meta.url), "utf8");
 let pass = 0, fail = 0;
 const check = (name, ok) => { ok ? pass++ : fail++; console.log(`${ok ? "PASS" : "FAIL"} ${name}`); };
 
@@ -26,11 +27,19 @@ check("functions still wired in app.js", js.includes("els.connectBtn.addEventLis
 check("no duplicate ids", (() => { const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); return new Set(ids).size === ids.length; })());
 check("full content sections", ["hero-top","onboardSteps","roadmap","proof","statSavers","statVault"].every((x) => html.includes(x)));
 check("no demo data", !/Demo mode/.test(html) && !/DEMO_LEADERBOARD|demoLoad|localStorage/.test(js));
-check("live contract reads", js.includes("JsonRpcProvider") && js.includes("userCount()") && js.includes("leaderboard(50)"));
+check("live contract reads", js.includes("JsonRpcProvider") && js.includes("userCount()") && js.includes("leaderboardWithFallback"));
 check("roadmap and proof honest", html.includes("soulbound streak NFT") && html.includes("No demo data") && html.includes("No yield or airdrop is promised"));
 check("footer like RoyaltyMint, honest testnet", html.includes("LitStreak Vault</strong> by alifuru") && html.includes("Save. Show up. Grow.") && html.includes("not yet independently audited") && html.includes("Nothing here is financial advice") && html.includes("@CrisyeHet93") && html.includes("Discord @elcriscuy"));
 check("roadmap honest staged", ["Phase 1","Testnet Hub listing","First user feedback","V2 soulbound streak NFT","Independent audit","Mainnet decision","No airdrop or yield is promised"].every((x) => html.includes(x)));
 check("community group direction honest", html.includes('id="community"') && html.includes("https://t.me/+1Xq03wFrUro5YWQ1") && html.includes("Join the LitStreak Vault Telegram group") && html.includes("Founder: Crisye Hetharia"));
 check("no github links on site", !/github\.com/i.test(html));
+check("chain identity gate before signing", js.includes("verifyDeployment") && js.includes("eth_chainId") && js.includes("getCode") && js.includes("preflight"));
+check("re-switch after add chain", (js.match(/wallet_switchEthereumChain/g) || []).length >= 2);
+check("exact amounts, no parseFloat", !js.includes("parseFloat") && js.includes("readAmountWei") && js.includes("formatEther"));
+check("busy guard one tx at a time", js.includes("state.busy") && js.includes("applyBusy"));
+check("honest stat labels", html.includes("Registered wallets") && html.includes("statDepositedLabel") && js.includes("Deposited (top "));
+check("effective streak display", js.includes("effectiveStreak"));
+check("testnet identity warning at vault", html.includes("Never send real LTC or ETH"));
+check("no demo mode anywhere", !/demo mode/i.test(cfg) && !/demo mode/i.test(js));
 console.log(`\n${pass}/${pass + fail} UI checks passed`);
 process.exit(fail ? 1 : 0);

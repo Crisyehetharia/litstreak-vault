@@ -44,10 +44,10 @@
       <h2 class="hero-title">Save a little zkLTC.<br />Show up every day.</h2>
       <p class="hint">Deposit into your own vault, check in once per UTC day, and grow a streak the contract keeps for you. Withdraw any time — nothing is locked, no yield is promised.</p>
       <div class="hero-stats global-stats">
-        <div><span class="stat-label">Savers on-chain</span><strong id="statSavers">—</strong></div>
+        <div><span class="stat-label">Registered wallets</span><strong id="statSavers">—</strong></div>
         <div><span class="stat-label">In the vault</span><strong id="statVault">—</strong></div>
         <div><span class="stat-label">Best streak</span><strong id="statBest">—</strong></div>
-        <div><span class="stat-label">Total deposited</span><strong id="statDeposited">—</strong></div>
+        <div><span class="stat-label" id="statDepositedLabel">Total deposited</span><strong id="statDeposited">—</strong></div>
       </div>
       <p id="globalHint" class="hint">Reading live contract data…</p>
     </div>
@@ -81,10 +81,10 @@
 
   <section class="card vault-card" id="vault">
     <h2>Your vault</h2>
-    <p class="hint">Your zkLTC stays yours. Deposit any amount, withdraw any time — nothing is locked.</p>
+    <p class="hint">Your zkLTC stays yours. Deposit any amount, withdraw any time — nothing is locked. Testnet only: deposit native zkLTC from your own wallet (not an exchange). Never send real LTC or ETH here — it cannot be recovered.</p>
     <label class="field">
       <span>Amount (zkLTC)</span>
-      <input id="amountInput" type="number" min="0" step="0.001" inputmode="decimal" placeholder="0.01" />
+      <input id="amountInput" type="text" inputmode="decimal" autocomplete="off" placeholder="0.01" />
     </label>
     <div class="row">
       <button id="depositBtn" class="btn btn-primary" type="button">Deposit</button>
@@ -96,7 +96,7 @@
 
   <section class="card leaderboard-card" id="leaderboard-section">
     <h2>Leaderboard</h2>
-    <p class="hint">Live from the contract, ranked by best streak, then total deposited.</p>
+    <p class="hint">Live from the contract, ranked by best streak, then lifetime total deposited. Tap an address to verify it on the explorer.</p>
     <ol id="leaderboard" class="leaderboard"><li><span class="meta">Loading savers from the contract…</span></li></ol>
   </section>
 

@@ -1,6 +1,6 @@
-// LitStreak Vault configuration.
-// After deploying to LitVM LiteForge testnet, paste the contract address
-// below. While it is the zero address, the app runs in demo mode only.
+// LitStreak Vault configuration — live LitVM LiteForge testnet
+// deployment. If the chain or contract
+// identity check fails, the app refuses to transact.
 window.LITSTREAK_CONFIG = {
   CONTRACT_ADDRESS: "0xc79c485FCf0338714108E1e35D6aa6Be51508271",
   CHAIN_ID: 4441,

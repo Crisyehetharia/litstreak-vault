@@ -10,9 +10,9 @@ day to grow your streak, earn badges at 3 / 7 / 14 / 30-day streaks, and
 climb the public leaderboard. Your funds stay yours — withdraw any amount,
 at any time. Nothing is locked.
 
-- **Live demo:** https://crisyehetharia.github.io/litstreak-vault/
+- **Live site:** https://crisyehetharia.github.io/litstreak-vault/
 - **Network:** LitVM LiteForge testnet · Chain ID 4441 · Gas token zkLTC
-- **Contract:** `0xc79c485FCf0338714108E1e35D6aa6Be51508271` *(placeholder)*
+- **Contract:** `0xc79c485FCf0338714108E1e35D6aa6Be51508271`
 - **Explorer:** https://explorer.testnet.liteforge.zeeve.net
 - **Faucet:** https://faucet.testnet.liteforge.zeeve.net/ (0.05 zkLTC / 24h)
 
@@ -31,8 +31,10 @@ at any time. Nothing is locked.
 5. Withdraw whenever you like. The leaderboard ranks by best streak, then
    by total deposited.
 
-No wallet handy? The app opens in **demo mode** that mirrors the exact
-contract rules in your browser, so you can try the loop in 30 seconds.
+No wallet handy? Global stats and the leaderboard still load live from
+the contract read-only. There is no demo data. Deposit, withdraw and
+check-in need a wallet on chain 4441; the app verifies the chain and
+contract identity before every transaction.
 
 ## Why LitVM
 
@@ -46,8 +48,8 @@ than speculation.
 | Piece | Details |
 | --- | --- |
 | Contract | `contracts/LitStreakVault.sol` — Solidity 0.8.28, no admin/owner, no fees in V1, reentrancy-guarded withdrawals, checks-effects-interactions |
-| Tests | `test/LitStreakVault.t.sol` — Foundry, 17 tests: deposit/withdraw, double check-in rejection, streak growth/reset, badge thresholds, leaderboard ordering, reentrancy attack |
-| Frontend | Static vanilla JS/CSS (`index.html`, `style.css`, `app.js`, `config.js`) + ethers v6 via CDN; GitHub Pages-ready, mobile-first |
+| Tests | Foundry: `test/LitStreakVault.t.sol` (17 core), `test/LitStreakVaultThreatModel.t.sol` (6 V1 issue proofs), `test/LitStreakVaultV2.t.sol` (13 V2 fixes); frontend: `scripts/test-ui.mjs`, `scripts/test-app.mjs` |
+| Frontend | Static vanilla JS/CSS (`index.html`, `style.css`, `app.js`, `config.js`) + ethers v6 vendored locally (`vendor/`); GitHub Pages-ready, mobile-first |
 | Deploy | `script/Deploy.s.sol` — Foundry script for chain 4441 |
 
 Contract surface:
@@ -63,7 +65,13 @@ Contract surface:
 
 ```bash
 forge test -vv
+node scripts/test-ui.mjs
+node scripts/test-app.mjs
 ```
+
+Threat model, proven findings and residual risks: `docs/THREAT-MODEL.md`.
+`contracts/LitStreakVaultV2.sol` is a proposed hardened successor —
+**not deployed**; the live site still uses the V1 contract above.
 
 ## Deploy to LiteForge
 
@@ -82,8 +90,8 @@ and publish the static frontend (e.g. GitHub Pages from the repo root).
 
 ## Roadmap
 
-- **V1 (this release):** deposit/withdraw, daily check-in, streaks,
-  badges, leaderboard, demo mode.
+- **V1 (live):** deposit/withdraw, daily check-in, streaks, badges,
+  leaderboard — all read live from the contract.
 - **V2:** weekly missions, referrals, 30-day seasons with a testnet
   reward pool, streak-freeze items.
 - **V3 (mainnet, if LitVM launches one):** yield strategies for idle
